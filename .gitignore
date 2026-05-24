@@ -1,0 +1,23 @@
+# Dependencies & temp files
+node_modules/
+npm-debug.log*
+
+# Build artifacts
+dist/
+.next/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.suo
+
+# Logs
+*.log
+
+# Scratch/temp
+scratch/

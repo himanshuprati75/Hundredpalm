@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>THE HUNDRED PALM | The Pinnacle of Private Luxury</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#313030",
+                      "surface-container": "#201f1f",
+                      "on-secondary": "#382f1e",
+                      "tertiary-container": "#b4b2b2",
+                      "on-secondary-container": "#c5b79f",
+                      "outline": "#99907c",
+                      "surface-container-lowest": "#0e0e0e",
+                      "primary-fixed-dim": "#e9c349",
+                      "on-primary-fixed-variant": "#574500",
+                      "primary-fixed": "#ffe088",
+                      "secondary-container": "#524835",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#e5e2e1",
+                      "background": "#131313",
+                      "on-tertiary-fixed": "#1b1b1b",
+                      "on-tertiary-container": "#454544",
+                      "on-surface-variant": "#d0c5af",
+                      "primary": "#f2ca50",
+                      "outline-variant": "#4d4635",
+                      "on-primary-fixed": "#241a00",
+                      "surface-bright": "#393939",
+                      "tertiary": "#d0cdcd",
+                      "on-surface": "#e5e2e1",
+                      "inverse-primary": "#735c00",
+                      "surface-tint": "#e9c349",
+                      "on-primary-container": "#554300",
+                      "on-primary": "#3c2f00",
+                      "on-secondary-fixed": "#221b0b",
+                      "error-container": "#93000a",
+                      "secondary-fixed": "#f0e0c8",
+                      "primary-container": "#d4af37",
+                      "surface-dim": "#131313",
+                      "secondary-fixed-dim": "#d3c5ad",
+                      "inverse-surface": "#e5e2e1",
+                      "error": "#ffb4ab",
+                      "secondary": "#d3c5ad",
+                      "surface": "#131313",
+                      "surface-container-high": "#2a2a2a",
+                      "on-tertiary": "#313030",
+                      "surface-container-low": "#1c1b1b",
+                      "on-secondary-fixed-variant": "#4f4533",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "on-background": "#e5e2e1",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "surface-container-highest": "#353534",
+                      "surface-variant": "#353534",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "24px",
+                      "section-gap": "160px",
+                      "margin-desktop": "80px",
+                      "unit": "8px",
+                      "gutter": "32px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Playfair Display"],
+                      "headline-xl": ["Playfair Display"],
+                      "label-caps": ["Manrope"],
+                      "body-md": ["Manrope"],
+                      "display-lg-mobile": ["Playfair Display"],
+                      "display-lg": ["Playfair Display"],
+                      "body-lg": ["Manrope"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg-mobile": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                      "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "300"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #F7E7CE;
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .gold-underline-expand {
+            position: relative;
+        }
+        .gold-underline-expand::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #f2ca50;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .gold-underline-expand:hover::after {
+            width: 100%;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353534;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f2ca50;
+        }
+    </style>
+</head>
+<body class="selection:bg-primary/30 selection:text-white overflow-x-hidden">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-transparent glass-nav border-b border-primary/30 flex justify-between items-center px-margin-desktop py-6 w-full">
+<div class="font-headline-lg text-headline-lg uppercase tracking-widest text-primary dark:text-primary">
+            THE HUNDRED PALM
+        </div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="font-label-caps text-label-caps text-primary border-b border-primary pb-1 transition-colors duration-300" href="#">Home</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Explore</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Menu</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">About</a>
+</div>
+<button class="font-label-caps text-label-caps px-8 py-3 bg-primary text-on-primary font-bold tracking-widest active:scale-95 duration-200 transition-transform">
+            RESERVE
+        </button>
+</nav>
+<!-- Hero Section -->
+<header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="The Hundred Palm Infinity Pool" class="w-full h-full object-cover scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2Gjjs8XKpMPWvdIhNFls1ISluvZMYWCKCH4I8iQvX-XpHu8okED28jpL8L9M89VS7noIPAk4QaWvxmT4vm9g5gE4Efk8EbwgdGEbhrjfifOD6M8-V1moPrc8GD4vR8pQMLA3ULO7VvkKVOxlFpn5uPaWhknUAvPCIOUBlrCiVo_N-j-A5OHkvLL8l-HXy_Qa4IijnEVwrx17fsq6lkQtmgOH-fQNkDIZt6DkY7JoYtHxsqyExvr6sIF8s81EOiqmKg5S8WNTejo0"/>
+<div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-background"></div>
+</div>
+<div class="relative z-10 text-center px-4">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 drop-shadow-2xl">
+                The Hundred Palm
+            </h1>
+<p class="font-label-caps text-label-caps text-primary mb-12 tracking-[0.5em] uppercase">
+                The Pinnacle of Private Luxury
+            </p>
+<button class="group relative px-12 py-5 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all duration-500 active:scale-95">
+                RESERVE YOUR ESCAPE
+            </button>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce">
+<span class="font-label-caps text-[10px] tracking-widest mb-2 opacity-50">SCROLL</span>
+<span class="material-symbols-outlined text-primary">expand_more</span>
+</div>
+</header>
+<!-- Philosophy Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest relative overflow-hidden">
+<div class="max-w-[1440px] mx-auto text-center reveal-on-scroll">
+<span class="font-label-caps text-label-caps text-primary/60 mb-8 block">OUR ETHOS</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface max-w-4xl mx-auto mb-16 italic">
+                "Where the horizon meets unmatched serenity, and every architectural detail whispers exclusivity."
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter text-center">
+<div class="space-y-4 p-8 border-r border-primary/10 last:border-0">
+<h3 class="font-label-caps text-label-caps text-primary">EXCLUSIVITY</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Reserved for the few, defined by the rarest moments of calm in a bustling world.</p>
+</div>
+<div class="space-y-4 p-8 border-r border-primary/10 last:border-0">
+<h3 class="font-label-caps text-label-caps text-primary">SERENITY</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">A sanctuary where time slows down, curated specifically for spiritual and physical rejuvenation.</p>
+</div>
+<div class="space-y-4 p-8">
+<h3 class="font-label-caps text-label-caps text-primary">EXCELLENCE</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Precision in every beam, fabric, and service interaction. Luxury without compromise.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Rooms & Suites Bento Grid -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-background">
+<div class="max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="reveal-on-scroll">
+<span class="font-label-caps text-label-caps text-primary mb-4 block">ACCOMMODATIONS</span>
+<h2 class="font-headline-xl text-headline-xl">Curated Living Spaces</h2>
+</div>
+<a class="font-label-caps text-label-caps text-primary gold-underline-expand pb-2" href="#">VIEW ALL SUITES</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter h-auto md:h-[800px]">
+<!-- Card 1 -->
+<div class="md:col-span-8 relative group overflow-hidden gold-border reveal-on-scroll" style="transition-delay: 100ms;">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="A luxurious, minimalist master suite in a high-end resort during the golden hour. The room features vast floor-to-ceiling windows overlooking a private tropical terrace. Warm, amber sunlight spills across dark wood floors and crisp white linens. The decor is ultra-modern with gold accents and architectural precision, maintaining a quiet luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu5V_00WbjRkiaTqUQ4MlxegR53uZ3ygurR5XPsauJCyjYU-e5QUjdMRcKlzImziIBMoaPaUyDF2Qg5rJtDxxTxybHkfp67m4sBZClBQc-_bnasuYj0TplJXzQZ-D_msbTIvupXclg4atg4LzKFFCadCz8BenHmWzNk0Bn94ohJdVEawA-OJNz8fIcrpRuBdpxIPskxaDwlCaU8bpcVfSNWyNWsOB82ucdqj8U5eAEGLLrf6xevPPmx2wzqolredghASzxSI_-l-4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+<div class="absolute bottom-10 left-10 p-4">
+<h3 class="font-headline-lg text-headline-lg text-white mb-2">The Royal Palm Suite</h3>
+<p class="font-label-caps text-label-caps text-primary mb-4">Starting at $4,500 / Night</p>
+<button class="opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 font-label-caps text-[10px] text-white border-b border-white pb-1">EXPLORE SPACE</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="md:col-span-4 relative group overflow-hidden gold-border reveal-on-scroll" style="transition-delay: 200ms;">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="An intimate boutique hotel room with architectural dark walls and champagne-colored bedding. Soft, indirect mood lighting highlights the refined textures of the marble nightstands. A large circular mirror reflects a slice of a palm-fringed horizon at dusk. The mood is moody, expensive, and deeply private." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOr6tkdMj1JAJM1HjQ-B_ySxEfkG_EMl5HKpwCpjh3BV_WzoAMriiqfm5nt8NE2eYrHhwbFYnuMllM5b321fCxJosmZNqIaXT0fc-sooffoat7QLH-ijHIwmNoUByur1Ai6gs3DNx_jtTN7VdiJdI2tqFxOm1__9kuix_dnO5B5b82iofFbzAfwBRUIwXLLKmAWfLKwd3evQvjaueeblYz0OCXHSbNTG5rdWOUJuZwBaXr6OH1oyE_Fy39wvCP1vHyuVYRymIgg7g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+<div class="absolute bottom-10 left-10 p-4">
+<h3 class="font-headline-lg text-headline-lg text-white mb-2">Ocean Terrace</h3>
+<p class="font-label-caps text-label-caps text-primary">Starting at $2,800 / Night</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="md:col-span-4 relative group overflow-hidden gold-border reveal-on-scroll" style="transition-delay: 300ms;">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="A minimalist living area within a luxury villa featuring sharp architectural lines and premium materials. Dark charcoal walls contrast with brushed gold light fixtures. A wall-sized window looks out over an obsidian-colored infinity pool at night. The atmosphere is serene, high-tech, and incredibly sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKm6xtpy-byZpGe1Zm5gLdYhKPZ1XXubE0Jrid2n5MKyoi4yRmGwnQa1_Ql_Pt5VRDd8L8SMIqHhHq5QmuESAof7OwP1QEpyFVSSBKPP3GsbTmeu2na5Y16YiVJ8KWQhNmG_VP1STvePKZ8Fao2jWkj2Cb35b10iHIMOPqRBWejxSE5gLDPjUrGl-edN3-9wAohUwiidEMZq5gDcnCtSFMGKiD1ZBy-e5YjkkV3FcF4JxRKSoctKMIY46ywANG7coGn0ZH1Ib02rk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+<div class="absolute bottom-10 left-10 p-4">
+<h3 class="font-headline-lg text-headline-lg text-white mb-2">Zen Pavilion</h3>
+<p class="font-label-caps text-label-caps text-primary">Starting at $3,200 / Night</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="md:col-span-8 relative group overflow-hidden gold-border reveal-on-scroll" style="transition-delay: 400ms;">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="A grand spa bathroom with a deep soaking stone tub positioned in front of a private garden. Soft candle lighting creates a flickering glow on the dark marble surfaces and champagne-colored towels. Large tropical leaves peek through the glass, adding a touch of natural vibrance to the otherwise dark and moody interior." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1OQkOjpbQQ8WavrKN-QGg6xmCJ25Ov10taJoYBL--yX1_YaCltDmkyX3M5S_kupYrynyYAnGrpmr7o40vPgp5bDaz9cd9jccovsBqX1XSosAdMTEqETHHTlYZN_H1ifsIm0TIaPh-F1hopgcSHz_9VQht_Cx8Dyk5OCeWrFcuu_S28p0i4ApVuGpouMfIWa2Z4LVkTuKRaULpIPM6Q6fob-YTq6K7Pfn4sJeqYOfPkoXLBdVhiGm8gdFjxp2uTcwuYQYnp9pOef4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+<div class="absolute bottom-10 left-10 p-4">
+<h3 class="font-headline-lg text-headline-lg text-white mb-2">Garden Sanctuary</h3>
+<p class="font-label-caps text-label-caps text-primary">Starting at $3,500 / Night</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Amenities Grid -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container">
+<div class="max-w-[1440px] mx-auto">
+<div class="text-center mb-24 reveal-on-scroll">
+<span class="font-label-caps text-label-caps text-primary mb-4 block">THE EXPERIENCE</span>
+<h2 class="font-headline-xl text-headline-xl mb-6">Designed for Indulgence</h2>
+<div class="w-24 h-[1px] bg-primary mx-auto opacity-40"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+<div class="flex flex-col items-center text-center group reveal-on-scroll" style="transition-delay: 100ms;">
+<div class="w-20 h-20 flex items-center justify-center border border-primary/20 mb-6 group-hover:bg-primary/5 transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="pool">pool</span>
+</div>
+<h4 class="font-label-caps text-label-caps mb-3">Rooftop Pool</h4>
+<p class="font-body-md text-sm text-on-surface-variant max-w-[200px]">A heated infinity escape overlooking the tropical skyline.</p>
+</div>
+<div class="flex flex-col items-center text-center group reveal-on-scroll" style="transition-delay: 200ms;">
+<div class="w-20 h-20 flex items-center justify-center border border-primary/20 mb-6 group-hover:bg-primary/5 transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="restaurant">restaurant</span>
+</div>
+<h4 class="font-label-caps text-label-caps mb-3">Private Dining</h4>
+<p class="font-body-md text-sm text-on-surface-variant max-w-[200px]">World-class chefs creating bespoke menus at your villa.</p>
+</div>
+<div class="flex flex-col items-center text-center group reveal-on-scroll" style="transition-delay: 300ms;">
+<div class="w-20 h-20 flex items-center justify-center border border-primary/20 mb-6 group-hover:bg-primary/5 transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="spa">spa</span>
+</div>
+<h4 class="font-label-caps text-label-caps mb-3">Holistic Spa</h4>
+<p class="font-body-md text-sm text-on-surface-variant max-w-[200px]">Ancient healing rituals meet modern therapeutic science.</p>
+</div>
+<div class="flex flex-col items-center text-center group reveal-on-scroll" style="transition-delay: 400ms;">
+<div class="w-20 h-20 flex items-center justify-center border border-primary/20 mb-6 group-hover:bg-primary/5 transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="support_agent">support_agent</span>
+</div>
+<h4 class="font-label-caps text-label-caps mb-3">Concierge</h4>
+<p class="font-body-md text-sm text-on-surface-variant max-w-[200px]">24/7 personalized assistance for any request, however rare.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest relative border-t border-outline-variant/20 flex flex-col items-center justify-center py-section-gap px-margin-desktop text-center">
+<div class="font-headline-xl text-headline-xl text-primary mb-8 reveal-on-scroll">
+            THE HUNDRED PALM
+        </div>
+<div class="flex flex-wrap justify-center gap-x-12 gap-y-6 mb-16 reveal-on-scroll">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">Instagram</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">LinkedIn</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">Contact Us</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+</div>
+<div class="w-full max-w-lg mb-12 reveal-on-scroll">
+<p class="font-label-caps text-[10px] text-primary mb-4">NEWSLETTER</p>
+<div class="relative">
+<input class="w-full bg-transparent border-b border-primary/30 py-4 font-label-caps text-xs text-primary focus:outline-none focus:border-primary transition-all placeholder:text-primary/20" placeholder="ENTER YOUR EMAIL" type="email"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-primary text-xl">arrow_forward</button>
+</div>
+</div>
+<div class="font-body-md text-[12px] tracking-[0.2em] text-on-surface-variant opacity-50 reveal-on-scroll">
+            © THE HUNDRED PALM RESORT. ALL RIGHTS RESERVED.
+        </div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 md:hidden bg-surface-container border-t border-primary/30 flex justify-around items-center h-16 w-full px-margin-mobile">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-bright transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-caps text-[10px] mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-caps text-[10px] mt-1">Reserve</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-bright transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="font-label-caps text-[10px] mt-1">Contact</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-bright transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-label-caps text-[10px] mt-1">Location</span>
+</a>
+</nav>
+<script>
+        // Scroll Reveal Logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Glass Nav Transition
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-4', 'bg-black/60');
+                nav.classList.remove('py-6', 'bg-transparent');
+            } else {
+                nav.classList.add('py-6', 'bg-transparent');
+                nav.classList.remove('py-4', 'bg-black/60');
+            }
+        });
+    </script>
+</body></html>

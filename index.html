@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Hundred Palm — Where the horizon meets unmatched serenity. Experience the pinnacle of private luxury at our ultra-exclusive tropical resort." />
+  <title>THE HUNDRED PALM | The Pinnacle of Private Luxury</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ─── CSS RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-obsidian:   #0A0A0A;
+      --color-charcoal:   #121212;
+      --color-surface:    #131313;
+      --color-surface-hi: #1c1b1b;
+      --color-surface-hh: #201f1f;
+      --color-gold:       #D4AF37;
+      --color-gold-bright:#f2ca50;
+      --color-champagne:  #F7E7CE;
+      --color-on-surface: #e5e2e1;
+      --color-muted:      #4A4A4A;
+      --color-outline:    #99907c;
+      --color-outline-v:  #4d4635;
+      --margin-desktop:   80px;
+      --margin-mobile:    24px;
+      --section-gap:      160px;
+      --nav-height:       80px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--color-obsidian);
+      color: var(--color-champagne);
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--color-obsidian);
+      color: var(--color-champagne);
+      overflow-x: hidden;
+      /* smooth momentum scrolling for touch */
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--color-obsidian); }
+    ::-webkit-scrollbar-thumb { background: var(--color-outline-v); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+    ::selection { background: rgba(212,175,55,0.3); color: #fff; }
+
+    /* ─── TYPOGRAPHY ─── */
+    .t-display    { font-family: 'Playfair Display', serif; font-size: clamp(44px,7vw,80px); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; }
+    .t-headline-xl{ font-family: 'Playfair Display', serif; font-size: clamp(30px,4vw,48px); font-weight: 400; line-height: 1.2; }
+    .t-headline-lg{ font-family: 'Playfair Display', serif; font-size: clamp(22px,2.5vw,32px); font-weight: 400; line-height: 1.3; }
+    .t-label      { font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1; }
+    .t-body-lg    { font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 300; line-height: 1.7; letter-spacing: 0.01em; }
+    .t-body       { font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.65; }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--margin-desktop);
+      /* Glassmorphism */
+      background: rgba(10, 10, 10, 0.35);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+      transition: background 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+    }
+
+    #navbar.scrolled {
+      background: rgba(10, 10, 10, 0.75);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border-bottom-color: rgba(212, 175, 55, 0.28);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-gold-bright);
+      text-decoration: none;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: rgba(247, 231, 206, 0.6);
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      width: 0; height: 1px;
+      background: var(--color-gold-bright);
+      transform: translateX(-50%);
+      transition: width 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--color-gold-bright);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-reserve {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      background: var(--color-gold-bright);
+      color: #3c2f00;
+      border: none;
+      padding: 12px 28px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .nav-reserve:hover { background: var(--color-gold); transform: translateY(-1px); }
+    .nav-reserve:active { transform: scale(0.97); }
+
+    /* Hamburger (mobile) */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--color-champagne);
+      transition: all 0.3s ease;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .nav-mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0; right: 0;
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(212,175,55,0.2);
+      padding: 32px var(--margin-mobile) 40px;
+      z-index: 99;
+      transform: translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .nav-mobile-drawer.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+    .nav-mobile-drawer a {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-champagne);
+      text-decoration: none;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(212,175,55,0.08);
+      transition: color 0.2s ease;
+    }
+    .nav-mobile-drawer a:hover { color: var(--color-gold-bright); }
+    .nav-mobile-drawer .drawer-reserve {
+      margin-top: 24px;
+      display: block;
+      text-align: center;
+      padding: 16px;
+      background: var(--color-gold-bright);
+      color: #3c2f00;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+    }
+
+    /* ─── HERO SECTION — SCROLL-SEQUENCE ─── */
+    #home {
+      position: relative;
+    }
+
+    .hero-pin-wrapper {
+      /* This element will be pinned by GSAP ScrollTrigger */
+      position: relative;
+      height: 100vh; /* will be stretched by JS */
+    }
+
+    .hero-sticky-inner {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: block;
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,10,10,0.25) 0%,
+        rgba(10,10,10,0.1) 40%,
+        rgba(10,10,10,0.55) 80%,
+        rgba(10,10,10,0.95) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 var(--margin-mobile);
+      padding-top: var(--nav-height);
+    }
+
+    .hero-eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--color-gold-bright);
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px,8vw,88px);
+      font-weight: 400;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--color-champagne);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
+    }
+
+    .hero-tagline {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(247,231,206,0.65);
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s ease 0.6s, transform 0.9s ease 0.6s;
+    }
+
+    .hero-cta {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--color-gold-bright);
+      background: transparent;
+      border: 1px solid var(--color-gold-bright);
+      padding: 18px 52px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s ease 0.8s, transform 0.9s ease 0.8s,
+                  background 0.4s ease, color 0.4s ease;
+    }
+    .hero-cta:hover {
+      background: var(--color-gold-bright);
+      color: #3c2f00;
+    }
+
+    .hero-content.loaded .hero-eyebrow,
+    .hero-content.loaded .hero-title,
+    .hero-content.loaded .hero-tagline,
+    .hero-content.loaded .hero-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll indicator */
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.5s ease;
+    }
+    .hero-scroll-hint span {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(247,231,206,0.4);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(212,175,55,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(0.7); }
+    }
+
+    /* Frame progress bar */
+    .hero-progress {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(to right, var(--color-gold), var(--color-gold-bright));
+      transition: width 0.05s linear;
+      z-index: 10;
+    }
+
+    /* Frame counter */
+    .frame-counter {
+      position: absolute;
+      bottom: 48px; right: var(--margin-desktop);
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: rgba(212,175,55,0.5);
+    }
+
+    /* ─── PRELOADER ─── */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--color-obsidian);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-gold-bright);
+    }
+    .preloader-bar-track {
+      width: 200px; height: 1px;
+      background: rgba(212,175,55,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .preloader-bar-fill {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      width: 0%;
+      background: var(--color-gold-bright);
+      transition: width 0.3s ease;
+    }
+    .preloader-pct {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: rgba(212,175,55,0.5);
+    }
+
+    /* ─── SECTION SHARED ─── */
+    .section-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 var(--margin-desktop);
+    }
+
+    .section-eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(212,175,55,0.7);
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .gold-hairline {
+      width: 80px; height: 1px;
+      background: linear-gradient(to right, var(--color-gold), transparent);
+      margin: 0 auto 40px;
+      opacity: 0.5;
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.85s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── PHILOSOPHY / ETHOS ─── */
+    #explore {
+      background: var(--color-obsidian);
+      padding: var(--section-gap) 0 0;
+    }
+
+    .ethos-section {
+      text-align: center;
+      padding: var(--section-gap) 0;
+      background: #0e0e0e;
+    }
+
+    .ethos-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px,3vw,38px);
+      font-weight: 400;
+      line-height: 1.5;
+      font-style: italic;
+      color: var(--color-on-surface);
+      max-width: 900px;
+      margin: 32px auto 64px;
+    }
+
+    .ethos-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(212,175,55,0.12);
+    }
+
+    .ethos-pillar {
+      padding: 56px 48px;
+      border-right: 1px solid rgba(212,175,55,0.1);
+      text-align: left;
+    }
+    .ethos-pillar:last-child { border-right: none; }
+
+    .pillar-icon {
+      width: 48px; height: 48px;
+      border: 1px solid rgba(212,175,55,0.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 28px;
+    }
+    .pillar-icon .material-symbols-outlined {
+      font-size: 22px;
+      color: var(--color-gold-bright);
+      font-variation-settings: 'FILL' 0, 'wght' 200;
+    }
+
+    .pillar-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-gold-bright);
+      margin-bottom: 16px;
+    }
+
+    .pillar-desc {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(208,197,175,0.75);
+    }
+
+    /* ─── ROOMS & SUITES ─── */
+    .rooms-section {
+      padding: var(--section-gap) 0;
+      background: var(--color-obsidian);
+    }
+
+    .rooms-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+    }
+
+    .view-all-link {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-gold-bright);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .view-all-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      width: 0; height: 1px;
+      background: var(--color-gold-bright);
+      transform: translateX(-50%);
+      transition: width 0.35s ease;
+    }
+    .view-all-link:hover::after { width: 100%; }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 2px;
+      min-height: 780px;
+    }
+
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .bento-card:hover .bento-img { transform: scale(1.07); }
+    .bento-card:hover .bento-overlay { opacity: 1; }
+    .bento-card:hover .bento-explore { opacity: 1; transform: translateY(0); }
+
+    .bento-card-a { grid-column: span 8; min-height: 480px; }
+    .bento-card-b { grid-column: span 4; min-height: 480px; }
+    .bento-card-c { grid-column: span 4; min-height: 340px; }
+    .bento-card-d { grid-column: span 8; min-height: 340px; }
+
+    .bento-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .bento-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+      opacity: 0.65;
+      transition: opacity 0.5s ease;
+    }
+
+    .bento-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px 36px;
+    }
+
+    .bento-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px,1.8vw,26px);
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .bento-price {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gold-bright);
+      margin-bottom: 16px;
+    }
+
+    .bento-explore {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      padding-bottom: 2px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      display: inline-block;
+    }
+
+    .gold-border-card {
+      outline: 1px solid rgba(212,175,55,0.2);
+      outline-offset: -1px;
+    }
+
+    /* ─── AMENITIES ─── */
+    .amenities-section {
+      padding: var(--section-gap) 0;
+      background: #0d0d0d;
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 48px 32px;
+      margin-top: 72px;
+    }
+
+    .amenity-item {
+      text-align: center;
+    }
+
+    .amenity-icon-wrap {
+      width: 72px; height: 72px;
+      border: 1px solid rgba(212,175,55,0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+    .amenity-item:hover .amenity-icon-wrap {
+      background: rgba(212,175,55,0.06);
+      border-color: rgba(212,175,55,0.45);
+    }
+    .amenity-icon-wrap .material-symbols-outlined {
+      font-size: 28px;
+      color: var(--color-gold-bright);
+      font-variation-settings: 'FILL' 0, 'wght' 200;
+    }
+
+    .amenity-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-champagne);
+      margin-bottom: 12px;
+    }
+
+    .amenity-desc {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(208,197,175,0.6);
+      max-width: 180px;
+      margin: 0 auto;
+    }
+
+    /* ─── MENU / DINING SECTION ─── */
+    #menu {
+      background: var(--color-obsidian);
+      padding: var(--section-gap) 0;
+    }
+
+    .dining-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .dining-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dining-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 16px -16px -16px 16px;
+      border: 1px solid rgba(212,175,55,0.2);
+      z-index: 0;
+    }
+
+    .dining-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      z-index: 1;
+      transition: transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .dining-img-wrap:hover .dining-img { transform: scale(1.04); }
+
+    .dining-text { padding: 24px 0; }
+
+    .dining-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px,3.5vw,46px);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--color-champagne);
+      margin-bottom: 28px;
+    }
+
+    .dining-text p {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(208,197,175,0.7);
+      margin-bottom: 20px;
+    }
+
+    /* Menu items list */
+    .menu-categories {
+      margin: 48px 0;
+      border-top: 1px solid rgba(212,175,55,0.12);
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(212,175,55,0.08);
+    }
+
+    .menu-item-left { flex: 1; }
+
+    .menu-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--color-champagne);
+      margin-bottom: 4px;
+    }
+
+    .menu-item-desc {
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: rgba(208,197,175,0.5);
+    }
+
+    .menu-item-price {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-gold-bright);
+      margin-left: 32px;
+      white-space: nowrap;
+    }
+
+    .dining-cta {
+      display: inline-block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--color-gold-bright);
+      border: 1px solid rgba(212,175,55,0.5);
+      padding: 16px 40px;
+      text-decoration: none;
+      margin-top: 12px;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    .dining-cta:hover { background: var(--color-gold-bright); color: #3c2f00; }
+
+    /* ─── ABOUT SECTION ─── */
+    #about {
+      background: #0e0e0e;
+      padding: var(--section-gap) 0;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px,3.5vw,46px);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--color-champagne);
+      margin-bottom: 32px;
+    }
+
+    .about-text p {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(208,197,175,0.65);
+      margin-bottom: 18px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+
+    .stat-item {}
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 400;
+      color: var(--color-gold-bright);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(208,197,175,0.45);
+      margin-top: 8px;
+    }
+
+    /* About image mosaic */
+    .about-mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mosaic-img {
+      width: 100%;
+      object-fit: cover;
+      display: block;
+      overflow: hidden;
+    }
+    .mosaic-img:first-child {
+      grid-row: span 2;
+      aspect-ratio: 2/3;
+    }
+    .mosaic-img:not(:first-child) {
+      aspect-ratio: 4/3;
+    }
+    .mosaic-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .mosaic-img:hover img { transform: scale(1.05); }
+
+    /* Location strip */
+    .location-strip {
+      margin-top: var(--section-gap);
+      padding: 64px var(--margin-desktop);
+      background: var(--color-obsidian);
+      border-top: 1px solid rgba(212,175,55,0.1);
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .location-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .location-label {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(212,175,55,0.55);
+    }
+    .location-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--color-champagne);
+    }
+    .location-divider {
+      width: 1px; height: 60px;
+      background: rgba(212,175,55,0.15);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--color-obsidian);
+      padding: 80px var(--margin-desktop) 48px;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 64px;
+      margin-bottom: 64px;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-gold-bright);
+      margin-bottom: 20px;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(208,197,175,0.5);
+      max-width: 280px;
+      margin-bottom: 32px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      border-bottom: 1px solid rgba(212,175,55,0.3);
+    }
+    .newsletter-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--color-champagne);
+      padding: 14px 0;
+    }
+    .newsletter-input::placeholder { color: rgba(208,197,175,0.25); }
+    .newsletter-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-gold-bright);
+      padding: 14px 0 14px 16px;
+    }
+    .newsletter-btn .material-symbols-outlined {
+      font-size: 18px;
+      font-variation-settings: 'FILL' 0, 'wght' 200;
+      transition: transform 0.3s ease;
+    }
+    .newsletter-btn:hover .material-symbols-outlined { transform: translateX(4px); }
+
+    .footer-col h4 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(212,175,55,0.6);
+      margin-bottom: 24px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 12px; }
+    .footer-col a {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(208,197,175,0.55);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .footer-col a:hover { color: var(--color-gold-bright); }
+
+    .footer-bottom {
+      padding-top: 32px;
+      border-top: 1px solid rgba(212,175,55,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: rgba(208,197,175,0.3);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-social a {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(208,197,175,0.4);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .footer-social a:hover { color: var(--color-gold-bright); }
+
+    /* ─── MOBILE NAV BAR (bottom) ─── */
+    #mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 90;
+      background: rgba(12,12,12,0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(212,175,55,0.15);
+      height: 60px;
+    }
+
+    .bottom-nav-inner {
+      display: flex;
+      height: 100%;
+    }
+
+    .bottom-nav-inner a {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-decoration: none;
+      color: rgba(208,197,175,0.45);
+      transition: color 0.25s ease;
+    }
+    .bottom-nav-inner a.active,
+    .bottom-nav-inner a:hover { color: var(--color-gold-bright); }
+    .bottom-nav-inner a .material-symbols-outlined {
+      font-size: 20px;
+      font-variation-settings: 'FILL' 0, 'wght' 200;
+    }
+    .bottom-nav-inner a span.label {
+      font-family: 'Manrope', sans-serif;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --margin-desktop: 40px;
+        --section-gap: 100px;
+      }
+      .bento-grid { grid-template-columns: 1fr 1fr; min-height: auto; }
+      .bento-card-a, .bento-card-b, .bento-card-c, .bento-card-d {
+        grid-column: span 1;
+        min-height: 280px;
+      }
+      .bento-card-a { grid-column: span 2; min-height: 360px; }
+      .dining-layout { grid-template-columns: 1fr; gap: 48px; }
+      .about-layout { grid-template-columns: 1fr; gap: 48px; }
+      .about-mosaic { order: -1; }
+      .amenities-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+      .ethos-pillars { grid-template-columns: 1fr; }
+      .ethos-pillar { border-right: none; border-bottom: 1px solid rgba(212,175,55,0.1); }
+      .rooms-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-tagline { max-width: none; }
+      .location-strip { flex-direction: column; align-items: flex-start; gap: 24px; padding: 48px var(--margin-desktop); }
+      .location-divider { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --margin-desktop: var(--margin-mobile);
+        --section-gap: 80px;
+        --nav-height: 64px;
+      }
+      #navbar { padding: 0 var(--margin-mobile); }
+      .nav-links, .nav-reserve { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-drawer { display: block; }
+      #mobile-bottom-nav { display: block; }
+      body { padding-bottom: 60px; }
+
+      .bento-grid { grid-template-columns: 1fr; gap: 3px; }
+      .bento-card-a, .bento-card-b, .bento-card-c, .bento-card-d {
+        grid-column: span 1 !important;
+        min-height: 260px !important;
+      }
+
+      .about-stats { grid-template-columns: 1fr 1fr; }
+
+      .hero-title { font-size: clamp(38px,10vw,60px); }
+      .hero-scroll-hint { bottom: 80px; }
+      .frame-counter { right: var(--margin-mobile); }
+
+      .dining-img-wrap::before { display: none; }
+
+      .footer-bottom { flex-direction: column; align-items: center; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .amenities-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .about-stats { gap: 24px; }
+      .stat-num { font-size: 36px; }
+      .ethos-pillar { padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     PRELOADER
+═══════════════════════════════════════════ -->
+<div id="preloader">
+  <div class="preloader-brand">The Hundred Palm</div>
+  <div class="preloader-bar-track">
+    <div class="preloader-bar-fill" id="preloader-fill"></div>
+  </div>
+  <div class="preloader-pct" id="preloader-pct">0%</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav id="navbar">
+  <a href="#home" class="nav-brand" id="nav-scroll-home">The Hundred Palm</a>
+
+  <ul class="nav-links">
+    <li><a href="#home"    class="nav-tab active" data-section="home">Home</a></li>
+    <li><a href="#explore" class="nav-tab"         data-section="explore">Explore</a></li>
+    <li><a href="#menu"    class="nav-tab"         data-section="menu">Menu</a></li>
+    <li><a href="#about"   class="nav-tab"         data-section="about">About</a></li>
+  </ul>
+
+  <a href="#about" class="nav-reserve nav-tab" data-section="about">Reserve</a>
+
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav Drawer -->
+<div class="nav-mobile-drawer" id="mobile-drawer">
+  <a href="#home"    class="drawer-tab" data-section="home">Home</a>
+  <a href="#explore" class="drawer-tab" data-section="explore">Explore</a>
+  <a href="#menu"    class="drawer-tab" data-section="menu">Menu</a>
+  <a href="#about"   class="drawer-tab" data-section="about">About</a>
+  <a href="#about"   class="drawer-reserve">Reserve Your Stay</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 — HOME / HERO
+═══════════════════════════════════════════ -->
+<section id="home">
+  <!-- The pin wrapper height is set by JS (300vh) -->
+  <div class="hero-pin-wrapper" id="hero-pin-wrapper">
+    <div class="hero-sticky-inner" id="hero-sticky">
+      <!-- Canvas for scroll-sequence frames -->
+      <canvas id="hero-canvas"></canvas>
+
+      <!-- Gradient overlay -->
+      <div class="hero-overlay"></div>
+
+      <!-- Text content -->
+      <div class="hero-content" id="hero-content">
+        <span class="hero-eyebrow">Established 2018 · Maldives</span>
+        <h1 class="hero-title">The Hundred<br>Palm</h1>
+        <p class="hero-tagline">The Pinnacle of Private Luxury</p>
+        <a href="#explore" class="hero-cta nav-tab" data-section="explore">Discover the Estate</a>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="hero-scroll-hint" id="scroll-hint">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="hero-progress" id="hero-progress"></div>
+
+      <!-- Frame counter -->
+      <div class="frame-counter" id="frame-counter">01 / 10</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 — EXPLORE
+═══════════════════════════════════════════ -->
+<section id="explore">
+
+  <!-- Ethos -->
+  <div class="ethos-section">
+    <div class="section-inner">
+      <span class="section-eyebrow reveal">Our Philosophy</span>
+      <blockquote class="ethos-quote reveal reveal-delay-1">
+        "Where the horizon meets unmatched serenity, and every architectural
+        detail whispers exclusivity."
+      </blockquote>
+      <div class="gold-hairline reveal reveal-delay-2"></div>
+
+      <div class="ethos-pillars">
+        <div class="ethos-pillar reveal">
+          <div class="pillar-icon">
+            <span class="material-symbols-outlined">diamond</span>
+          </div>
+          <div class="pillar-title">Exclusivity</div>
+          <p class="pillar-desc">Reserved for the few, defined by the rarest moments of calm in a bustling world. Every detail is curated to ensure absolute privacy and distinction.</p>
+        </div>
+        <div class="ethos-pillar reveal reveal-delay-1">
+          <div class="pillar-icon">
+            <span class="material-symbols-outlined">self_improvement</span>
+          </div>
+          <div class="pillar-title">Serenity</div>
+          <p class="pillar-desc">A sanctuary where time slows down, curated specifically for spiritual and physical rejuvenation. Let the rhythm of the palms restore your equilibrium.</p>
+        </div>
+        <div class="ethos-pillar reveal reveal-delay-2">
+          <div class="pillar-icon">
+            <span class="material-symbols-outlined">workspace_premium</span>
+          </div>
+          <div class="pillar-title">Excellence</div>
+          <p class="pillar-desc">Precision in every beam, fabric, and service interaction. Luxury without compromise — from the architecture to the final garnish on your plate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rooms & Suites -->
+  <div class="rooms-section">
+    <div class="section-inner">
+      <div class="rooms-header">
+        <div class="reveal">
+          <span class="section-eyebrow" style="margin-bottom:12px;">Accommodations</span>
+          <h2 class="t-headline-xl">Curated Living Spaces</h2>
+        </div>
+        <a href="#" class="view-all-link reveal reveal-delay-2">View All Suites</a>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Card A: Royal Palm Suite (large left) -->
+        <div class="bento-card bento-card-a gold-border-card reveal">
+          <img
+            class="bento-img"
+            src="./frames/frame_02_suite.png"
+            alt="The Royal Palm Suite — Ultra Luxury Bedroom"
+            loading="lazy"
+          />
+          <div class="bento-overlay"></div>
+          <div class="bento-info">
+            <div class="bento-name">The Royal Palm Suite</div>
+            <div class="bento-price">Starting at $4,500 / Night</div>
+            <span class="bento-explore">Explore Space</span>
+          </div>
+        </div>
+
+        <!-- Card B: Ocean Terrace (small right) -->
+        <div class="bento-card bento-card-b gold-border-card reveal reveal-delay-1">
+          <img
+            class="bento-img"
+            src="./frames/frame_07_balcony.png"
+            alt="Ocean Terrace — Private Balcony Suite"
+            loading="lazy"
+          />
+          <div class="bento-overlay"></div>
+          <div class="bento-info">
+            <div class="bento-name">Ocean Terrace</div>
+            <div class="bento-price">Starting at $2,800 / Night</div>
+            <span class="bento-explore">Explore Space</span>
+          </div>
+        </div>
+
+        <!-- Card C: Zen Pavilion (small left bottom) -->
+        <div class="bento-card bento-card-c gold-border-card reveal reveal-delay-2">
+          <img
+            class="bento-img"
+            src="./frames/frame_03_bathroom.png"
+            alt="Zen Pavilion — Marble Bathroom Sanctuary"
+            loading="lazy"
+          />
+          <div class="bento-overlay"></div>
+          <div class="bento-info">
+            <div class="bento-name">Zen Pavilion</div>
+            <div class="bento-price">Starting at $3,200 / Night</div>
+            <span class="bento-explore">Explore Space</span>
+          </div>
+        </div>
+
+        <!-- Card D: Garden Sanctuary (large right bottom) -->
+        <div class="bento-card bento-card-d gold-border-card reveal reveal-delay-3">
+          <img
+            class="bento-img"
+            src="./frames/frame_06_corridor.png"
+            alt="Garden Sanctuary — Tropical Corridor Villa"
+            loading="lazy"
+          />
+          <div class="bento-overlay"></div>
+          <div class="bento-info">
+            <div class="bento-name">Garden Sanctuary</div>
+            <div class="bento-price">Starting at $3,500 / Night</div>
+            <span class="bento-explore">Explore Space</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Amenities -->
+  <div class="amenities-section">
+    <div class="section-inner">
+      <div style="text-align:center;" class="reveal">
+        <span class="section-eyebrow">The Experience</span>
+        <h2 class="t-headline-xl" style="margin-bottom:8px;">Designed for Indulgence</h2>
+        <div class="gold-hairline" style="margin-top:28px;"></div>
+      </div>
+
+      <div class="amenities-grid">
+        <div class="amenity-item reveal">
+          <div class="amenity-icon-wrap">
+            <span class="material-symbols-outlined">pool</span>
+          </div>
+          <div class="amenity-name">Rooftop Pool</div>
+          <p class="amenity-desc">A heated infinity escape overlooking the tropical skyline at dusk.</p>
+        </div>
+        <div class="amenity-item reveal reveal-delay-1">
+          <div class="amenity-icon-wrap">
+            <span class="material-symbols-outlined">restaurant</span>
+          </div>
+          <div class="amenity-name">Private Dining</div>
+          <p class="amenity-desc">World-class chefs creating bespoke tasting menus at your villa.</p>
+        </div>
+        <div class="amenity-item reveal reveal-delay-2">
+          <div class="amenity-icon-wrap">
+            <span class="material-symbols-outlined">spa</span>
+          </div>
+          <div class="amenity-name">Holistic Spa</div>
+          <p class="amenity-desc">Ancient healing rituals meet modern therapeutic science.</p>
+        </div>
+        <div class="amenity-item reveal reveal-delay-3">
+          <div class="amenity-icon-wrap">
+            <span class="material-symbols-outlined">support_agent</span>
+          </div>
+          <div class="amenity-name">24/7 Concierge</div>
+          <p class="amenity-desc">Personalized assistance for any request, however rare or unconventional.</p>
+        </div>
+        <div class="amenity-item reveal">
+          <div class="amenity-icon-wrap">
+            <span class="material-symbols-outlined">water</span>
+          </div>
+          <div class="amenity-name">Private Beach</div>
+          <p class="amenity-desc">340 metres of pristine, secluded shoreline reserved exclusively for guests.</p>
+        </div>
+        <div class="amenity-item reveal reveal-delay-1">
+          <div class="amenity-icon-wrap">
+            <span class="material-symbols-outlined">airplanemode_active</span>
+          </div>
+          <div class="amenity-name">Seaplane Transfers</div>
+          <p class="amenity-desc">Arrive in cinematic style with a private seaplane charter from Malé.</p>
+        </div>
+        <div class="amenity-item reveal reveal-delay-2">
+          <div class="amenity-icon-wrap">
+            <span class="material-symbols-outlined">local_bar</span>
+          </div>
+          <div class="amenity-name">Sky Bar</div>
+          <p class="amenity-desc">Reserve the highest point on the island for sunset cocktails and live jazz.</p>
+        </div>
+        <div class="amenity-item reveal reveal-delay-3">
+          <div class="amenity-icon-wrap">
+            <span class="material-symbols-outlined">fitness_center</span>
+          </div>
+          <div class="amenity-name">Wellness Studio</div>
+          <p class="amenity-desc">Private yoga, meditation, and fitness sessions with resident experts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — MENU / DINING
+═══════════════════════════════════════════ -->
+<section id="menu">
+  <div class="section-inner">
+
+    <div class="dining-layout">
+      <!-- Image -->
+      <div class="dining-img-wrap reveal">
+        <img
+          class="dining-img"
+          src="./frames/frame_04_dining.png"
+          alt="Fine Dining at The Hundred Palm Restaurant"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- Text + Menu -->
+      <div class="dining-text reveal reveal-delay-1">
+        <span class="section-eyebrow">Culinary Arts</span>
+        <h2>A Feast for the<br>Senses</h2>
+        <p>
+          Our flagship restaurant, <em>Palms & Petals</em>, is led by Executive Chef
+          Arjun Mehra — a two-Michelin-star alumnus who transforms locally sourced
+          Maldivian ingredients into compositions of extraordinary depth and beauty.
+        </p>
+        <p>
+          Each evening, the kitchen offers a curated eight-course tasting menu that
+          evolves with the ocean tides, seasons, and the chef's own philosophy: that
+          nourishment is an act of devotion.
+        </p>
+
+        <div class="menu-categories">
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Reef & Mango Ceviche</div>
+              <div class="menu-item-desc">Yellowfin tuna · Atoll mango · Kaffir foam</div>
+            </div>
+            <div class="menu-item-price">$48</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Seared Wagyu A5</div>
+              <div class="menu-item-desc">Japanese Wagyu · Truffle jus · Micro herbs</div>
+            </div>
+            <div class="menu-item-price">$220</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Lobster Thermidor</div>
+              <div class="menu-item-desc">Maldivian rock lobster · Saffron bisque · Caviar</div>
+            </div>
+            <div class="menu-item-price">$185</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Gold Leaf Soufflé</div>
+              <div class="menu-item-desc">Dark valrhona · Passionfruit · 23k gold leaf</div>
+            </div>
+            <div class="menu-item-price">$65</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">8-Course Tasting Menu</div>
+              <div class="menu-item-desc">Seasonal · Wine pairing available · 3 hours</div>
+            </div>
+            <div class="menu-item-price">$450</div>
+          </div>
+        </div>
+
+        <a href="#" class="dining-cta">Reserve a Table</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 — ABOUT
+═══════════════════════════════════════════ -->
+<section id="about">
+  <div class="section-inner">
+
+    <div class="about-layout">
+      <!-- Text Left -->
+      <div class="about-text reveal">
+        <span class="section-eyebrow">Our Story</span>
+        <h2>Where Architecture<br>Meets Wilderness</h2>
+        <p>
+          The Hundred Palm was conceived in 2016 by visionary architect Leila Karim,
+          whose ambition was singular: to build a resort so deeply integrated into its
+          natural surroundings that guests would feel the boundary between structure and
+          landscape dissolve entirely.
+        </p>
+        <p>
+          Positioned across a private atoll in the South Malé atoll, the property spans
+          28 overwater villas, 14 beachfront residences, and a grand main pavilion
+          inspired by traditional Maldivian dhoni craftsmanship — reimagined in
+          dark stone, reclaimed teak, and brushed bronze.
+        </p>
+        <p>
+          In 2022, The Hundred Palm was awarded the <em>World's Best Boutique Resort</em>
+          by the International Travel & Hospitality Awards, a distinction we wear
+          quietly, for our guests feel it before they are told.
+        </p>
+
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">42</div>
+            <div class="stat-label">Private Villas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">8</div>
+            <div class="stat-label">Years of Excellence</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Private Atoll</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">2★</div>
+            <div class="stat-label">Michelin Dining</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mosaic Right -->
+      <div class="about-mosaic reveal reveal-delay-2">
+        <div class="mosaic-img">
+          <img
+            src="./frames/frame_09_aerial.png"
+            alt="The Hundred Palm — Aerial View"
+            loading="lazy"
+          />
+        </div>
+        <div class="mosaic-img">
+          <img
+            src="./frames/frame_05_pool.png"
+            alt="Rooftop Infinity Pool at The Hundred Palm"
+            loading="lazy"
+          />
+        </div>
+        <div class="mosaic-img">
+          <img
+            src="./frames/frame_08_spa.png"
+            alt="The Hundred Palm Holistic Spa Interior"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Location Strip -->
+  <div class="location-strip reveal">
+    <div class="location-item">
+      <div class="location-label">Location</div>
+      <div class="location-value">South Malé Atoll, Maldives</div>
+    </div>
+    <div class="location-divider"></div>
+    <div class="location-item">
+      <div class="location-label">Transfer</div>
+      <div class="location-value">25 min seaplane from Malé</div>
+    </div>
+    <div class="location-divider"></div>
+    <div class="location-item">
+      <div class="location-label">Check-In</div>
+      <div class="location-value">From 14:00 · Late check-out available</div>
+    </div>
+    <div class="location-divider"></div>
+    <div class="location-item">
+      <div class="location-label">Reservations</div>
+      <div class="location-value">+960 200 4500</div>
+    </div>
+    <div class="location-divider"></div>
+    <div class="location-item">
+      <div class="location-label">Email</div>
+      <div class="location-value">reserve@thehundredpalm.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <div style="max-width:1440px; margin:0 auto;">
+    <div class="footer-grid">
+      <!-- Brand col -->
+      <div class="reveal">
+        <div class="footer-brand">The Hundred Palm</div>
+        <p class="footer-tagline">
+          An ultra-exclusive private atoll resort in the Maldives. Where the horizon
+          meets unmatched serenity and every detail whispers exclusivity.
+        </p>
+        <div class="newsletter-form">
+          <input
+            type="email"
+            class="newsletter-input"
+            id="newsletter-email"
+            placeholder="Your email address"
+            aria-label="Newsletter email"
+          />
+          <button class="newsletter-btn" aria-label="Subscribe">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Explore col -->
+      <div class="reveal reveal-delay-1">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#explore">Suites &amp; Villas</a></li>
+          <li><a href="#menu">Dining</a></li>
+          <li><a href="#explore">Wellness</a></li>
+          <li><a href="#explore">Experiences</a></li>
+          <li><a href="#about">Gallery</a></li>
+        </ul>
+      </div>
+
+      <!-- Visit col -->
+      <div class="reveal reveal-delay-2">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#about">How to Arrive</a></li>
+          <li><a href="#about">Location Map</a></li>
+          <li><a href="#about">Climate Guide</a></li>
+          <li><a href="#about">Private Charter</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal col -->
+      <div class="reveal reveal-delay-3">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Stay</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+          <li><a href="#">Accessibility</a></li>
+          <li><a href="#">Press Enquiries</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom reveal">
+      <div class="footer-copy">
+        © 2026 The Hundred Palm Resort. All Rights Reserved.
+      </div>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     MOBILE BOTTOM NAV
+═══════════════════════════════════════════ -->
+<nav id="mobile-bottom-nav" aria-label="Mobile navigation">
+  <div class="bottom-nav-inner">
+    <a href="#home"    class="bottom-tab active" data-section="home">
+      <span class="material-symbols-outlined">home</span>
+      <span class="label">Home</span>
+    </a>
+    <a href="#explore" class="bottom-tab" data-section="explore">
+      <span class="material-symbols-outlined">explore</span>
+      <span class="label">Explore</span>
+    </a>
+    <a href="#menu"    class="bottom-tab" data-section="menu">
+      <span class="material-symbols-outlined">restaurant_menu</span>
+      <span class="label">Menu</span>
+    </a>
+    <a href="#about"   class="bottom-tab" data-section="about">
+      <span class="material-symbols-outlined">info</span>
+      <span class="label">About</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  // ── GSAP registration ──────────────────────
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.ticker.lagSmoothing(0); // Prevent GSAP from compensating for lag — keep frames tight
+
+  // ── CONFIG ─────────────────────────────────
+  const FRAME_COUNT = 10;
+  const SCROLL_MULTIPLIER = 3; // hero occupies 3× viewport heights of scroll
+
+  // Scroll frame filenames (order = playback order)
+  // NOTE: filenames with quotes/spaces are percent-encoded
+  const FRAME_PATHS = [
+    './frames/frame_01_lobby.png',
+    './frames/frame_02_suite.png',
+    './frames/frame_03_bathroom.png',
+    './frames/frame_04_dining.png',
+    './frames/frame_05_pool.png',
+    './frames/frame_06_corridor.png',
+    './frames/frame_07_balcony.png',
+    './frames/frame_08_spa.png',
+    './frames/frame_09_aerial.png',
+    './frames/frame_10_exterior.png',
+  ];
+
+  // DOM refs
+  const canvas       = document.getElementById('hero-canvas');
+  const ctx          = canvas.getContext('2d');
+  const pinWrapper   = document.getElementById('hero-pin-wrapper');
+  const heroContent  = document.getElementById('hero-content');
+  const scrollHint   = document.getElementById('scroll-hint');
+  const progressBar  = document.getElementById('hero-progress');
+  const frameCounter = document.getElementById('frame-counter');
+  const preloader    = document.getElementById('preloader');
+  const preloaderFill= document.getElementById('preloader-fill');
+  const preloaderPct = document.getElementById('preloader-pct');
+  const navbar       = document.getElementById('navbar');
+  const hamburger    = document.getElementById('hamburger');
+  const drawer       = document.getElementById('mobile-drawer');
+
+  // ── IMAGE PRELOADING ────────────────────────
+  const images = new Array(FRAME_COUNT);
+  let loadedCount = 0;
+  let currentFrame = 0;
+  let rafPending = false;
+
+  function preloadImages() {
+    return new Promise(resolve => {
+      FRAME_PATHS.forEach((src, i) => {
+        const img = new Image();
+        img.onload = img.onerror = () => {
+          loadedCount++;
+          const pct = Math.round((loadedCount / FRAME_COUNT) * 100);
+          preloaderFill.style.width = pct + '%';
+          preloaderPct.textContent  = pct + '%';
+          if (loadedCount === FRAME_COUNT) resolve();
+        };
+        img.src = src;
+        images[i] = img;
+      });
+    });
+  }
+
+  // ── CANVAS DRAWING ──────────────────────────
+  function resizeCanvas() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    drawFrame(currentFrame);
+  }
+
+  // Object-fit:cover math — center-crop draw
+  function drawFrame(index) {
+    const img = images[index];
+    if (!img || !img.complete || img.naturalWidth === 0) return;
+
+    const cw = canvas.width, ch = canvas.height;
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+
+    const scale = Math.max(cw / iw, ch / ih);
+    const dw = iw * scale, dh = ih * scale;
+    const dx = (cw - dw) / 2, dy = (ch - dh) / 2;
+
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  function scheduleFrame(index) {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      drawFrame(index);
+      rafPending = false;
+    });
+  }
+
+  // ── SET PIN WRAPPER HEIGHT ──────────────────
+  function setHeroHeight() {
+    pinWrapper.style.height = (window.innerHeight * SCROLL_MULTIPLIER) + 'px';
+  }
+
+  // ── GSAP SCROLL SEQUENCE ────────────────────
+  let heroScrollTrigger = null;
+
+  function initScrollSequence() {
+    // Clean up any prior trigger
+    if (heroScrollTrigger) heroScrollTrigger.kill();
+
+    setHeroHeight();
+
+    const obj = { frame: 0 };
+
+    heroScrollTrigger = ScrollTrigger.create({
+      trigger: pinWrapper,
+      start: 'top top',
+      end:   () => '+=' + (window.innerHeight * (SCROLL_MULTIPLIER - 1)),
+      scrub: 0.6,           // smooth scrub, not instant, not bouncy
+      pin:   '#hero-sticky',
+      anticipatePin: 1,
+      onUpdate: self => {
+        // Map scroll progress (0→1) to frame index (0→9)
+        const rawFrame = Math.round(self.progress * (FRAME_COUNT - 1));
+        const clampedFrame = Math.min(Math.max(rawFrame, 0), FRAME_COUNT - 1);
+
+        if (clampedFrame !== currentFrame) {
+          currentFrame = clampedFrame;
+          scheduleFrame(currentFrame);
+
+          // Update counter
+          frameCounter.textContent =
+            String(currentFrame + 1).padStart(2, '0') + ' / ' +
+            String(FRAME_COUNT).padStart(2, '0');
+        }
+
+        // Progress bar
+        progressBar.style.width = (self.progress * 100) + '%';
+
+        // Scroll hint fade
+        scrollHint.style.opacity = self.progress < 0.08 ? (1 - self.progress / 0.08) : 0;
+      },
+      onLeave: () => {
+        // Ensure final frame is shown; no looping
+        currentFrame = FRAME_COUNT - 1;
+        scheduleFrame(currentFrame);
+      },
+      onEnterBack: () => {
+        // Return to wherever the scrub maps — handled by onUpdate
+      },
+    });
+  }
+
+  // ── INITIALIZATION AFTER PRELOAD ───────────
+  preloadImages().then(() => {
+    // Hide preloader
+    preloader.classList.add('hidden');
+
+    // Setup canvas & draw first frame
+    resizeCanvas();
+
+    // Show hero content with entrance animation
+    heroContent.classList.add('loaded');
+
+    // Init scroll sequence
+    initScrollSequence();
+
+    // Refresh on resize (debounced)
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeCanvas();
+        setHeroHeight();
+        ScrollTrigger.refresh();
+      }, 200);
+    });
+  });
+
+  // ── NAVBAR: GLASS SCROLL EFFECT ────────────
+  function updateNavbar() {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+  updateNavbar();
+
+  // ── SMOOTH SCROLL + ACTIVE NAV TABS ────────
+  // Native smooth scroll is set via CSS, but we add offset correction for the fixed nav
+
+  function getNavHeight() {
+    return navbar.offsetHeight || 80;
+  }
+
+  function smoothScrollTo(sectionId) {
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+
+    const targetTop = target.getBoundingClientRect().top + window.scrollY;
+    const offset    = sectionId === 'home' ? 0 : getNavHeight();
+
+    window.scrollTo({
+      top:      targetTop - offset,
+      behavior: 'smooth',
+    });
+  }
+
+  // Override all nav tab clicks for offset-correct scroll
+  function bindNavTabs() {
+    const allTabs = document.querySelectorAll(
+      '.nav-tab, .drawer-tab, .bottom-tab, #nav-scroll-home'
+    );
+    allTabs.forEach(tab => {
+      tab.addEventListener('click', e => {
+        const sectionId = tab.getAttribute('data-section') ||
+                          (tab.getAttribute('href') || '').replace('#', '');
+        if (!sectionId || sectionId === '#') return;
+        e.preventDefault();
+        smoothScrollTo(sectionId);
+        // Close mobile drawer if open
+        if (drawer.classList.contains('open')) {
+          toggleDrawer(false);
+        }
+      });
+    });
+  }
+  bindNavTabs();
+
+  // Brand logo click → scroll to top
+  document.getElementById('nav-scroll-home').addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (drawer.classList.contains('open')) toggleDrawer(false);
+  });
+
+  // ── ACTIVE TAB DETECTION ────────────────────
+  const sections = ['home', 'explore', 'menu', 'about'];
+
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        // Update desktop nav
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.getAttribute('data-section') === id);
+        });
+        // Update bottom nav
+        document.querySelectorAll('.bottom-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.getAttribute('data-section') === id);
+        });
+      }
+    });
+  }, { threshold: 0.35, rootMargin: '-80px 0px 0px 0px' });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) sectionObserver.observe(el);
+  });
+
+  // ── HAMBURGER / MOBILE DRAWER ───────────────
+  function toggleDrawer(force) {
+    const isOpen = force !== undefined ? force : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', isOpen);
+    hamburger.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  hamburger.addEventListener('click', () => toggleDrawer());
+
+  // Close on outside tap
+  document.addEventListener('click', e => {
+    if (!drawer.contains(e.target) && !hamburger.contains(e.target)) {
+      if (drawer.classList.contains('open')) toggleDrawer(false);
+    }
+  });
+
+  // ── SCROLL REVEAL ───────────────────────────
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target); // fire once
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ── NEWSLETTER FORM ─────────────────────────
+  const newsletterBtn = document.querySelector('.newsletter-btn');
+  if (newsletterBtn) {
+    newsletterBtn.addEventListener('click', () => {
+      const input = document.getElementById('newsletter-email');
+      if (input && input.value.includes('@')) {
+        input.value = '';
+        input.placeholder = 'Thank you for subscribing ✦';
+        setTimeout(() => { input.placeholder = 'Your email address'; }, 3500);
+      }
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>
